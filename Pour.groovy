@@ -12,8 +12,10 @@
  * limitations under the License.
  */
 class Pour {
-    static final String QUARTERS = ' ▘▝▀▖▌▞▛▗▚▐▜▄▙▟█' // all the ways to fill in four
-    private String solid = '#', scene
+    // all the ways to fill in four quarters
+    static final String BLOCKS = ' ▘▝▀▖▌▞▛▗▚▐▜▄▙▟█'
+    static final String ASCII = ' `\'",|//.\\|\\_\\/#'
+    private String solid = '#', ink = BLOCKS, scene
     private Map<String, Map> kinds = [:]
     private int rows, columns
     final Liquid liquid = new Liquid()
@@ -21,6 +23,7 @@ class Pour {
     void walls(String symbols) { solid = symbols }
     void leaky(Map how = [:], String symbols) { liquid(how + [wall: true], symbols) }
     void liquid(Map how, String letters) { letters.each { kinds[it] = how } }
+    void ink(String quarters) { ink = quarters }
     void gravity(Closure<Complex> changes) { liquid.gravity = changes }
     void scene(String text) { scene = text }
 
@@ -71,7 +74,7 @@ class Pour {
                 def left = 2 * column
                 def quarters = [2 * row, 2 * row + 1].collectMany { wet[it][left..left + 1] }
                 def drop = quarters.find()
-                def block = QUARTERS[(0..3).sum { quarters[it] ? 1 << it : 0 }]
+                def block = ink[(0..3).sum { quarters[it] ? 1 << it : 0 }]
                 colours && drop ? "\033[${drop.colour}m$block\033[0m" : block
             }
         }

@@ -14,7 +14,8 @@ These need Groovy 4 or later, and nothing else. There's nothing to build. Run th
 
 | Command | What |
 |---|---|
-| `groovy brew.groovy` | makes coffee, until you press Ctrl+C |
+| `groovy funnel.groovy` | pours water through a funnel, drawn with plain ASCII, until you press Ctrl+C |
+| `groovy brew.groovy` | makes coffee, with filter paper, until you press Ctrl+C |
 | `groovy papers.groovy` | tries four kinds of filter paper, and prints how much gets through |
 | `groovy dryer.groovy` | tumbles some of the simulator's own code, until you press Ctrl+C |
 
@@ -45,12 +46,12 @@ The scripts ask for TornadoVM's Metal driver, which is for Macs. Elsewhere, try 
 | `Pour.groovy` | the language for describing a scene, and drawing it with text |
 | `Flood.java` | the quick version, for one core, all of them or a GPU |
 
-The post puts the first four and `brew.groovy` in one file. The code is the same.
+The post puts the first four in one file with `funnel.groovy`, and then `brew.groovy`. The code is the same.
 
 ## Credits
 
 * The idea is Yusuke Endoh's, from [ASCII fluid dynamics](https://www.ioccc.org/2012/endoh1/index.html), a winner of the
-  International Obfuscated C Code Contest of 2012. So are pouring a program's own source, complex numbers with down as the real part,
+  International Obfuscated C Code Contest of 2012. So are pouring a program's own source, drawing liquid with a keyboard's characters, complex numbers with down as the real part,
   sideways gravity, and our values for gravity, pressure and viscosity. In turn, his notes thank his wife, @hirekoke, for teaching him the method.
   The code here is our own, and doesn't use his.
 * Smoothed-particle hydrodynamics is from [Gingold and Monaghan](https://doi.org/10.1093/mnras/181.3.375) and
