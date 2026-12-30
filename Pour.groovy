@@ -24,6 +24,7 @@ class Pour {
     void leaky(Map how = [:], String symbols) { liquid(how + [wall: true], symbols) }
     void liquid(Map how, String letters) { letters.each { kinds[it] = how } }
     void ink(String quarters) { ink = quarters }
+    void pressure(double amount) { liquid.pressure = amount }
     void gravity(Closure<Complex> changes) { liquid.gravity = changes }
     void scene(String text) { scene = text }
 
@@ -61,6 +62,13 @@ class Pour {
         def wet = new Drop[2 * rows][2 * columns]
         def depth = new double[2 * rows][2 * columns]
         for (drop in liquid.drops) if (!drop.wall) {
+            if (ink == ASCII) { // just the quarters around the nearest corner of a letter
+                int down = 2 * Math.round(drop.at.re / 2 + 0.25)
+                int across = 2 * Math.floor(drop.at.im) + 2
+                for (row in down - 1..down) for (column in across - 1..across)
+                    if (row in 0..<2 * rows && column in 0..<2 * columns) wet[row][column] = drop
+                continue
+            }
             int top = Math.round(drop.at.re), left = Math.round(2 * drop.at.im)
             for (row in top - 1..top + 1) for (column in left - 2..left + 3) {
                 if (row !in 0..<2 * rows || column !in 0..<2 * columns) continue

@@ -15,11 +15,11 @@ import groovy.transform.CompileStatic
 
 @CompileStatic
 class Liquid {
-    static final double REACH = 2, ROOMY = 2, PRESSURE = 4, TICK = 0.04
+    static final double REACH = 2, ROOMY = 2, TICK = 0.04
     List<Drop> drops = []
     Set<List<Long>> solid = [] as Set
     Closure<Complex> gravity = { new Complex(1, 0) }
-    double time = 0
+    double pressure = 4, time = 0
 
     void tick() {
         def pairs = neighbours(), down = gravity(time)
@@ -35,7 +35,7 @@ class Liquid {
         for (pair in pairs) {
             def (Drop a, Drop b, double near) = pair
             def apart = a.at - b.at
-            double squeeze = PRESSURE * Math.max(0, a.crowd + b.crowd - 2 * ROOMY)
+            double squeeze = pressure * Math.max(0, a.crowd + b.crowd - 2 * ROOMY)
             double drag = 0.15 * (a.viscosity + b.viscosity)
             def away = apart * (squeeze / Math.max(apart.abs(), 1e-6))
             def push = (away + (b.speed - a.speed) * drag) * near
