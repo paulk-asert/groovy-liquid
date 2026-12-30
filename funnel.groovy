@@ -13,6 +13,7 @@
  */
 water = Pour.pour {
     walls '╲╱│└─┘'
+    liquid 'water', viscosity: 1
     ink ASCII
     scene """\
 ╲ waterwaterwaterwaterwa ╱
@@ -26,12 +27,13 @@ water = Pour.pour {
         ╲        ╱
          │      │
 
-    │                │
-    │                │
-    │                │
-    │                │
-    │                │
-    └────────────────┘"""
+    │                              │
+    │                              │
+    │                              │
+    │                              │
+    │                              │
+    │                              │
+    └──────────────────────────────┘"""
 }
 
 print '\033[2J' // clears the screen

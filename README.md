@@ -14,7 +14,7 @@ These need Groovy 4 or later, and nothing else. There's nothing to build. Run th
 
 | Command | What |
 |---|---|
-| `groovy funnel.groovy` | pours water through a funnel, drawn with plain ASCII, until you press Ctrl+C |
+| `groovy funnel.groovy` | pours thin water through a funnel and lets it slosh, drawn with ASCII, until you press Ctrl+C |
 | `groovy brew.groovy` | makes coffee, with filter paper, until you press Ctrl+C |
 | `groovy papers.groovy` | tries four kinds of filter paper, and prints how much gets through |
 | `groovy dryer.groovy` | tumbles some of the simulator's own code, until you press Ctrl+C |
